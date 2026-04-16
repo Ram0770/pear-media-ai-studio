@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pear-dark: #0a0a0f;
+  --color-pear-green: #d4f25b;
+  --color-pear-glass: rgba(255, 255, 255, 0.03);
+  --color-pear-glass-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  @font-face {
+    font-family: "Inter";
+    src: local("Inter"), local("sans-serif");
+  }
+
+  body {
+    @apply bg-pear-dark text-white font-sans antialiased selection:bg-pear-green selection:text-black;
+    /* Soft ambient background gradients */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(212, 242, 91, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(100, 150, 255, 0.03), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass-panel {
+    @apply bg-pear-glass backdrop-blur-xl border border-pear-glass-border shadow-2xl;
+  }
+}
